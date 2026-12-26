@@ -16,7 +16,10 @@ public class ModEntities {
 
     public static final EntityType<CandleTridentEntity> CANDLE_TRIDENT = Registry.register(BuiltInRegistries.ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(TridentTest.MOD_ID, "candle_trident"),
-            EntityType.Builder.of(CandleTridentEntity::new, MobCategory.MISC).noLootTable().sized(0.5f, 0.5f).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20).build(CANDLE_TRIDENT_KEY));
+            EntityType.Builder.<CandleTridentEntity>of(CandleTridentEntity::new,MobCategory.MISC)
+                    .noLootTable().sized(0.5f, 0.5f).eyeHeight(0.13F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20).build(CANDLE_TRIDENT_KEY));
 
     public static void registerModEntities() {
         TridentTest.LOGGER.info("Registering Mod Entities for " + TridentTest.MOD_ID);

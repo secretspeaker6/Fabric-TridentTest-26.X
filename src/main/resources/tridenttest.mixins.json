@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "net.speakersecrets.tridentest.mixin",
+	"package": "net.speakersecrets.tridenttest.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"ExampleMixin"

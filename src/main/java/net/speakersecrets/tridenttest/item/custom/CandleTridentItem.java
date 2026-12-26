@@ -44,9 +44,9 @@ public class CandleTridentItem extends Item implements ProjectileItem {
 
     @Override
     public Projectile asProjectile(Level level, Position position, ItemStack itemStack, Direction direction) {
-        CandleTridentEntity trident = new CandleTridentEntity(level, position.x(), position.y(), position.z(), itemStack.copyWithCount(1));
-        trident.pickup = AbstractArrow.Pickup.ALLOWED;
-        return trident;
+        CandleTridentEntity candleTrident = new CandleTridentEntity(level, position.x(), position.y(), position.z(), itemStack.copyWithCount(1));
+        candleTrident.pickup = AbstractArrow.Pickup.ALLOWED;
+        return candleTrident;
     }
 
     public static ItemAttributeModifiers createAttributes() {
@@ -57,14 +57,17 @@ public class CandleTridentItem extends Item implements ProjectileItem {
         return new Tool(List.of(), 1.0F, 2, false);
     }
 
+    @Override
     public ItemUseAnimation getUseAnimation(final ItemStack itemStack) {
         return ItemUseAnimation.TRIDENT;
     }
 
+    @Override
     public int getUseDuration(final ItemStack itemStack, final LivingEntity user) {
         return 72000;
     }
 
+    @Override
     public boolean releaseUsing(final ItemStack itemStack, final Level level, final LivingEntity entity, final int remainingTime) {
         if (entity instanceof Player player) {
             int timeHeld = this.getUseDuration(itemStack, entity) - remainingTime;
@@ -84,12 +87,12 @@ public class CandleTridentItem extends Item implements ProjectileItem {
                             if (riptideStrength == 0.0F) {
                                 ItemStack thrownItemStack = itemStack.consumeAndReturn(1, player);
                                 player.sendSystemMessage(Component.literal("Trident has been thrown"));
-                                CandleTridentEntity trident = (CandleTridentEntity)Projectile.spawnProjectileFromRotation(CandleTridentEntity::new, serverLevel, thrownItemStack, player, 0.0F, 2.5F, 1.0F);
+                                CandleTridentEntity candleTrident = (CandleTridentEntity)Projectile.spawnProjectileFromRotation(CandleTridentEntity::new, serverLevel, thrownItemStack, player, 0.0F, 2.5F, 1.0F);
                                 if (player.hasInfiniteMaterials()) {
-                                    trident.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+                                    candleTrident.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
                                 }
 
-                                level.playSound((Entity)null, trident, (SoundEvent)sound.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
+                                level.playSound((Entity)null, candleTrident, (SoundEvent)sound.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
                                 return true;
                             }
                         }
@@ -126,6 +129,7 @@ public class CandleTridentItem extends Item implements ProjectileItem {
         }
     }
 
+    @Override
     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
         ItemStack itemInHand = player.getItemInHand(hand);
         if (itemInHand.nextDamageWillBreak()) {
@@ -134,6 +138,7 @@ public class CandleTridentItem extends Item implements ProjectileItem {
             return InteractionResult.FAIL;
         } else {
             player.startUsingItem(hand);
+            player.sendSystemMessage(Component.literal("Started using"));
             return InteractionResult.CONSUME;
         }
     }

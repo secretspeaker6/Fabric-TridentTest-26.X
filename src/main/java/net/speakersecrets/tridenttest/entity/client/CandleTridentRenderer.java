@@ -1,52 +1,50 @@
 package net.speakersecrets.tridenttest.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Transformation;
-import com.mojang.serialization.MapCodec;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.model.object.projectile.TridentModel;
+import com.mojang.math.Axis;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import org.joml.Quaternionfc;
-import org.joml.Vector3f;
-import org.joml.Vector3fc;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Unit;
+import net.speakersecrets.tridenttest.entity.projectile.arrow.CandleTridentEntity;
 
-import java.util.function.Consumer;
 
-public class CandleTridentRenderer implements NoDataSpecialModelRenderer {
-
-    public static final Transformation DEFAULT_TRANSFORMATION = new Transformation((Vector3fc)null, (Quaternionfc)null, new Vector3f(1.0F, -1.0F, -1.0F), (Quaternionfc)null);
+public class CandleTridentRenderer extends EntityRenderer<CandleTridentEntity, CandleTridentRenderState> {
+    public static final Identifier TRIDENT_LOCATION = Identifier.withDefaultNamespace("textures/entity/trident/trident.png");
     private final CandleTridentModel model;
 
-    public CandleTridentRenderer(final CandleTridentModel model) {
-        this.model = model;
+    public CandleTridentRenderer(final EntityRendererProvider.Context context) {
+        super(context);
+        this.model = new CandleTridentModel(context.bakeLayer(ModelLayers.TRIDENT));
     }
 
-    public void submit(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final int overlayCoords, final boolean hasFoil, final int outlineColor) {
-        submitNodeCollector.submitModelPart(this.model.root(), poseStack, this.model.renderType(TridentModel.TEXTURE), lightCoords, overlayCoords, (TextureAtlasSprite)null, false, hasFoil, -1, (ModelFeatureRenderer.CrumblingOverlay)null, outlineColor);
+    public void submit(final CandleTridentRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot + 90.0F));
+        submitNodeCollector.order(0).submitModel(this.model, Unit.INSTANCE, poseStack, TRIDENT_LOCATION, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);
+        if (state.isFoil) {
+            submitNodeCollector.order(1).submitModel(this.model, Unit.INSTANCE, poseStack, ItemFeatureRenderer.getFoilRenderType(this.model.renderType(TRIDENT_LOCATION), false), state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);
+        }
+
+        poseStack.popPose();
+        super.submit(state, poseStack, submitNodeCollector, camera);
     }
 
-    public void getExtents(final Consumer<Vector3fc> output) {
-        PoseStack poseStack = new PoseStack();
-        this.model.root().getExtentsForGui(poseStack, output);
+    public CandleTridentRenderState createRenderState() {
+        return new CandleTridentRenderState();
     }
 
-    @Environment(EnvType.CLIENT)
-    public static record Unbaked() implements NoDataSpecialModelRenderer.Unbaked {
-        public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(new Unbaked());
-
-        public Unbaked() {
-        }
-
-        public MapCodec<Unbaked> type() {
-            return MAP_CODEC;
-        }
-
-        public CandleTridentRenderer bake(final BakingContext context) {
-            return new CandleTridentRenderer(new CandleTridentModel(context.entityModelSet().bakeLayer(ModModelLayerLocations.CANDLE_TRIDENT)));
-        }
+    public void extractRenderState(final CandleTridentEntity entity, final CandleTridentRenderState state, final float partialTicks) {
+        super.extractRenderState (entity, state, partialTicks);
+        state.yRot = entity.getYRot(partialTicks);
+        state.xRot = entity.getXRot(partialTicks);
+        state.isFoil = entity.isFoil();
     }
 }

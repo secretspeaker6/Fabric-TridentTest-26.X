@@ -1,5 +1,5 @@
 {
-  "item.tridenttest.candletrident": "Candle Trident",
+  "item.tridenttest.candle_trident": "Candle Trident",
 
-  "entity.tridenttest.candletrident": "Candle Trident Entity"
+  "entity.tridenttest.candle_trident": "Candle Trident Entity"
 }
