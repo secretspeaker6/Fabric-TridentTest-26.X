@@ -17,7 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
@@ -25,6 +24,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.speakersecrets.tridenttest.entity.ModEntities;
+import net.speakersecrets.tridenttest.item.ModItems;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -49,13 +50,13 @@ public class CandleTridentEntity extends AbstractArrow {
 
 
     public CandleTridentEntity(final Level level, final LivingEntity owner, final ItemStack candleTridentItem) {
-        super(EntityType.TRIDENT, owner, level, candleTridentItem, (ItemStack)null);
+        super(ModEntities.CANDLE_TRIDENT, owner, level, candleTridentItem, (ItemStack)null);
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(candleTridentItem));
         this.entityData.set(ID_FOIL, candleTridentItem.hasFoil());
     }
 
     public CandleTridentEntity(final Level level, final double x, final double y, final double z, final ItemStack candleTridentItem) {
-        super(EntityType.TRIDENT, x, y, z, level, candleTridentItem, candleTridentItem);
+            super(ModEntities.CANDLE_TRIDENT, x, y, z, level, candleTridentItem, candleTridentItem);
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(candleTridentItem));
         this.entityData.set(ID_FOIL, candleTridentItem.hasFoil());
     }
@@ -184,7 +185,7 @@ public class CandleTridentEntity extends AbstractArrow {
     }
 
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(Items.TRIDENT);
+        return new ItemStack(ModItems.CandleTrident);
     }
 
     protected SoundEvent getDefaultHitGroundSoundEvent() {
