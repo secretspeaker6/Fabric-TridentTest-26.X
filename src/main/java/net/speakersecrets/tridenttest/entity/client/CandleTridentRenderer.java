@@ -16,21 +16,21 @@ import net.speakersecrets.tridenttest.entity.projectile.arrow.CandleTridentEntit
 
 
 public class CandleTridentRenderer extends EntityRenderer<CandleTridentEntity, CandleTridentRenderState> {
-    public static final Identifier TRIDENT_LOCATION = Identifier.withDefaultNamespace("textures/entity/trident/trident.png");
+    public static final Identifier CANDLE_TRIDENT_LOCATION = Identifier.withDefaultNamespace("textures/entity/candle_trident.png");
     private final CandleTridentModel model;
 
     public CandleTridentRenderer(final EntityRendererProvider.Context context) {
         super(context);
-        this.model = new CandleTridentModel(context.bakeLayer(ModelLayers.TRIDENT));
+        this.model = new CandleTridentModel(context.bakeLayer(ModModelLayerLocations.CANDLE_TRIDENT));
     }
 
     public void submit(final CandleTridentRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(state.xRot + 90.0F));
-        submitNodeCollector.order(0).submitModel(this.model, Unit.INSTANCE, poseStack, TRIDENT_LOCATION, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);
+        submitNodeCollector.order(0).submitModel(this.model, Unit.INSTANCE, poseStack, CANDLE_TRIDENT_LOCATION, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);
         if (state.isFoil) {
-            submitNodeCollector.order(1).submitModel(this.model, Unit.INSTANCE, poseStack, ItemFeatureRenderer.getFoilRenderType(this.model.renderType(TRIDENT_LOCATION), false), state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);
+            submitNodeCollector.order(1).submitModel(this.model, Unit.INSTANCE, poseStack, ItemFeatureRenderer.getFoilRenderType(this.model.renderType(CANDLE_TRIDENT_LOCATION), false), state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);
         }
 
         poseStack.popPose();

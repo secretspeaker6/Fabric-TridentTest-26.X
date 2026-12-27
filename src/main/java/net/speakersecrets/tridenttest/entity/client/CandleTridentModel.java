@@ -9,7 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 
 public class CandleTridentModel extends Model<Unit> {
-    public static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/item/candle_trident_in_hand");
+    public static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/candle_trident.png");
 
     public CandleTridentModel(ModelPart root) {
         super(root, RenderTypes::entitySolid);

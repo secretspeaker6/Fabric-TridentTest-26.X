@@ -41,8 +41,6 @@ public class CandleTridentEntity extends AbstractArrow {
     private boolean dealtDamage = false;
     public int clientSideReturnCandleTickCount;
 
-    private static final EntityDataAccessor<Integer> VARIANT =
-            SynchedEntityData.defineId(CandleTridentEntity.class, EntityDataSerializers.INT);
 
     public CandleTridentEntity(EntityType<? extends CandleTridentEntity> type, Level level) {
         super(type, level);
@@ -56,7 +54,7 @@ public class CandleTridentEntity extends AbstractArrow {
     }
 
     public CandleTridentEntity(final Level level, final double x, final double y, final double z, final ItemStack candleTridentItem) {
-            super(ModEntities.CANDLE_TRIDENT, x, y, z, level, candleTridentItem, candleTridentItem);
+        super(ModEntities.CANDLE_TRIDENT, x, y, z, level, candleTridentItem, candleTridentItem);
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(candleTridentItem));
         this.entityData.set(ID_FOIL, candleTridentItem.hasFoil());
     }
